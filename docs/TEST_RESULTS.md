@@ -11,11 +11,14 @@ Recorded on 2026-12-07 on Windows 11 with Node.js 24.22.3, against the productio
 | Unit tests (validation, content) | All pass | 30 of 30 | Pass | High | Closed |
 | Browser tests | All pass | 221 passed, 24 skipped by design, 0 failed | Pass | High | Closed |
 | Dependency audit | No known vulnerabilities | `npm audit`: 0 | Pass | High | Closed |
-| Firefox | All pass | Not run locally: the Playwright Firefox build does not start on this machine | Not tested here | Medium | Runs in CI on Linux |
+| Firefox | All pass | Not run locally (the Playwright Firefox build does not start on this machine). In CI on Linux: 44 passed, 5 skipped | Pass in CI | Medium | Closed |
+| Continuous integration | All steps pass | GitHub Actions run 47823540732 on `main`: lint, types, unit, build, 245 browser tests (221 passed, 24 skipped), audit | Pass | High | Closed |
 | Screen reader | Usable | Not tested | Not tested | Medium | Open |
 | Real phones and tablets | Usable | Not tested (emulated sizes only) | Not tested | Medium | Open |
 
-## Browser tests by setup
+## Browser tests by setup (local run)
+
+In CI the same suite runs on Chromium, Firefox and WebKit, without Edge.
 
 | Setup | Engine | Passed | Skipped |
 |---|---|---|---|
