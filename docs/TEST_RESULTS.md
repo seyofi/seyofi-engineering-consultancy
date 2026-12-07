@@ -11,8 +11,9 @@ Recorded on 2026-12-07 on Windows 11 with Node.js 24.22.3, against the productio
 | Unit tests (validation, content) | All pass | 31 of 31 | Pass | High | Closed |
 | Browser tests | All pass | 226 passed, 24 skipped by design, 0 failed | Pass | High | Closed |
 | Dependency audit | No known vulnerabilities | `npm audit`: 0 | Pass | High | Closed |
-| Firefox | All pass | Not run on the new design: the Playwright Firefox build does not start on this machine, and CI has not run it yet | Not tested | Medium | Open |
-| Continuous integration | All steps pass | Last run (47823540732) was on the first design. Not yet run on the new one | Not run | Medium | Open |
+| Firefox | All pass | Not run locally (the Playwright Firefox build does not start on this machine). Passed in CI on Linux | Pass in CI | Medium | Closed |
+| Continuous integration | All steps pass | GitHub Actions run 47839086797 on `main`: lint, types, unit, build, 250 browser tests in five profiles including Firefox (226 passed, 24 skipped), audit | Pass | High | Closed |
+| Published site | Every page loads under its folder address | 30 pages opened on GitHub Pages: no failed requests, script errors or broken images; root redirect, language switch and city link work | Pass | High | Closed |
 | Screen reader | Usable | Not tested | Not tested | Medium | Open |
 | Real phones and tablets | Usable | Not tested (emulated sizes only) | Not tested | Medium | Open |
 
