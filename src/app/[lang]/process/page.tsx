@@ -48,7 +48,7 @@ export default async function ProcessPage({ params }: PageProps<'/[lang]/process
           <li key={stage.name.en} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4">
             {/* The number and the line that joins it to the next stage. */}
             <div aria-hidden="true" className="flex flex-col items-center">
-              <span className="grid size-[38px] shrink-0 place-items-center rounded-full border-2 border-pine bg-surface font-bold">{index + 1}</span>
+              <span className="grid size-[38px] shrink-0 place-items-center rounded-full bg-pine font-bold text-surface">{index + 1}</span>
               {index < stages.length - 1 ? <span className="w-[3px] grow bg-pine" /> : null}
             </div>
             <div className="pb-10">

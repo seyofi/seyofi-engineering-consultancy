@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { cities } from '@/components/forms/options';
 import { cityLabels, filterProjects, projectCities, projects, projectTypes, typeLabels } from '@/content/projects';
 import { serviceKeys, services } from '@/content/services';
+import { regionStyles, styleKeys } from '@/content/styles';
 import { ui } from '@/content/ui';
 import { localePath, switchLocale } from '@/lib/i18n';
 import { sitePaths } from '@/lib/routes';
@@ -53,6 +55,12 @@ describe('paths', () => {
   it('switches language and stays on the page', () => {
     expect(switchLocale('/ar/projects/cold-store/', 'en')).toBe('/en/projects/cold-store/');
     expect(switchLocale('/en', 'ar')).toBe('/ar/');
+  });
+
+  it('offers a style for each key, in a city the request form knows', () => {
+    expect(regionStyles.map((style) => style.key)).toEqual([...styleKeys]);
+    const known = cities.map((city) => city.value);
+    for (const style of regionStyles) expect(known, style.key).toContain(style.city);
   });
 
   it('lists each page once', () => {

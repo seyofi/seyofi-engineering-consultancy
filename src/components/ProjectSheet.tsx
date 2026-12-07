@@ -33,7 +33,7 @@ export function ProjectSheet({ project, lang, headingLevel = 3 }: { project: Pro
 
   return (
     <article className="relative flex h-full flex-col border-2 border-pine bg-surface focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-pine hover:bg-paper">
-      <PlanDrawing plan={project.plan} label={planLabel} className="p-4" />
+      <PlanDrawing project={project} label={planLabel} />
       <Heading className="border-t-2 border-pine px-3.5 py-3 text-xl font-bold">
         {/* The link covers the whole sheet. */}
         <Link href={localePath(lang, `projects/${project.slug}`)} className="after:absolute after:inset-0 focus-visible:outline-none">

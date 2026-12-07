@@ -4,6 +4,7 @@ import { ui } from '@/content/ui';
 import { type Locale, localePath } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/seo';
 import { JsonLd } from './JsonLd';
+import { Shurfat } from './Shurfat';
 
 export interface Crumb {
   name: string;
@@ -27,7 +28,7 @@ export function PageHead({
 }) {
   const trail = [{ name: ui[lang].home, path: '' }, ...crumbs];
   return (
-    <div className="grid-paper border-b-2 border-pine">
+    <div className="sky-head on-dark text-surface">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -41,7 +42,7 @@ export function PageHead({
         }}
       />
       <div className="wrap py-10 sm:py-14">
-        <nav aria-label={ui[lang].breadcrumb} className="mb-4 text-[0.88rem] text-moss">
+        <nav aria-label={ui[lang].breadcrumb} className="mb-4 text-[0.88rem] text-mist">
           <ol className="flex flex-wrap items-center gap-x-2">
             {trail.map((crumb, index) => (
               <li key={crumb.path} className="flex items-center gap-2">
@@ -57,10 +58,11 @@ export function PageHead({
             ))}
           </ol>
         </nav>
-        <h1 className="max-w-[20em] text-[clamp(2rem,3.8vw,3rem)] font-bold">{title}</h1>
-        <p className="mt-3 max-w-[40em] text-lg text-moss">{intro}</p>
+        <h1 className="max-w-[20em] text-[clamp(2rem,3.8vw,3rem)] font-extrabold">{title}</h1>
+        <p className="mt-3 max-w-[40em] text-lg">{intro}</p>
         {children}
       </div>
+      <Shurfat id="head-edge" fill="#f3f5f4" />
     </div>
   );
 }

@@ -9,7 +9,7 @@ export function StageList({ lang }: { lang: Locale }) {
     <ol className="grid gap-8 lg:grid-cols-5 lg:gap-0">
       {stages.map((stage, index) => (
         <li key={stage.name.en} className="relative border-t-[3px] border-pine pe-4 pt-4">
-          <span aria-hidden="true" className="absolute start-0 -top-[19px] grid size-[34px] place-items-center rounded-full border-2 border-pine bg-paper font-bold">
+          <span aria-hidden="true" className="absolute start-0 -top-[19px] grid size-[34px] place-items-center rounded-full bg-pine font-bold text-surface">
             {index + 1}
           </span>
           <h3 className="mt-3.5 mb-2 text-[1.05rem] font-bold">{stage.name[lang]}</h3>

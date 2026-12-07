@@ -26,6 +26,7 @@ for (const lang of ['ar', 'en'] as const) {
 }
 
 test('narrowest phones (320px) have no sideways scrolling', async ({ page }) => {
+  test.slow(); // every page in both languages, one after another
   await page.setViewportSize({ width: 320, height: 640 });
   for (const lang of ['ar', 'en']) {
     for (const path of sitePaths) {

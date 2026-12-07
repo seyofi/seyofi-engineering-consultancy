@@ -26,6 +26,7 @@ export const cities: Option[] = [
   { value: 'madinah', label: { ar: 'المدينة المنورة', en: 'Madinah' } },
   { value: 'dammam', label: { ar: 'الدمام', en: 'Dammam' } },
   { value: 'khobar', label: { ar: 'الخبر', en: 'Khobar' } },
+  { value: 'ahsa', label: { ar: 'الأحساء', en: 'Al-Ahsa' } },
   { value: 'buraydah', label: { ar: 'بريدة', en: 'Buraydah' } },
   { value: 'abha', label: { ar: 'أبها', en: 'Abha' } },
   { value: 'tabuk', label: { ar: 'تبوك', en: 'Tabuk' } },

@@ -101,8 +101,8 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about'>) 
           <p className="lead">{t.teamLead}</p>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((member) => (
-              <li key={member.key} className="border-2 border-pine">
-                <div className="grid-paper grid place-items-center border-b-2 border-pine py-6">
+              <li key={member.key} className="border-t-4 border-pine bg-surface">
+                <div className="grid place-items-center bg-[#f4ecdc] py-6">
                   <RoleSymbol role={member.key} />
                 </div>
                 <div className="p-4">

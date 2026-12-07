@@ -26,6 +26,9 @@ export const cityLabels: Record<ProjectCity, Localized> = {
   abha: { ar: 'أبها', en: 'Abha' },
 };
 
+/** Plan background per city: Najd clay, Hejaz blue, east-coast green, highland red. */
+export const cityTile: Record<ProjectCity, string> = { riyadh: '#8f5a32', jeddah: '#22647a', dammam: '#24604f', khobar: '#24604f', abha: '#8c3a2c' };
+
 export type PlanKey = 'villa' | 'office' | 'store' | 'extension' | 'shops' | 'duplex';
 
 export interface Project {

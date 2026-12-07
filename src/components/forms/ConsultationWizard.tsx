@@ -164,6 +164,7 @@ export function ConsultationWizard({ lang }: { lang: Locale }) {
   /* null until the visitor touches the list, so `?service=` can preselect one. */
   const [chosen, setChosen] = useState<string[] | null>(null);
   const [step, setStep] = useState<ConsultationStep>('project');
+  const [cityTouched, setCityTouched] = useState(false);
   const [errors, setErrors] = useState<Errors<Consultation>>({});
   const [sent, setSent] = useState(false);
   /* True while one step is being corrected from the review. */
@@ -177,7 +178,10 @@ export function ConsultationWizard({ lang }: { lang: Locale }) {
 
   const asked = new URLSearchParams(query).get('service');
   const preselected = asked && (serviceKeys as readonly string[]).includes(asked) ? [asked] : [];
-  const current: Consultation = { ...values, services: chosen ?? preselected };
+  /* ?city= comes from the style picker on the home page. */
+  const askedCity = new URLSearchParams(query).get('city');
+  const fromQuery = !cityTouched && cities.some((city) => city.value === askedCity) ? askedCity! : null;
+  const current: Consultation = { ...values, city: fromQuery ?? values.city, services: chosen ?? preselected };
 
   const index = consultationSteps.indexOf(step);
 
@@ -283,6 +287,7 @@ export function ConsultationWizard({ lang }: { lang: Locale }) {
         onReset={() => {
           setValues(empty);
           setChosen([]);
+          setCityTouched(true);
           goTo('project');
         }}
       />
@@ -341,7 +346,14 @@ export function ConsultationWizard({ lang }: { lang: Locale }) {
 
         {step === 'site' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <SelectField {...bind('city')}>
+            <SelectField
+              {...bind('city')}
+              value={current.city}
+              onChange={(event) => {
+                setCityTouched(true);
+                set('city', event.target.value);
+              }}
+            >
               <option value="">{t.choose}</option>
               {cities.map((city) => (
                 <option key={city.value} value={city.value}>

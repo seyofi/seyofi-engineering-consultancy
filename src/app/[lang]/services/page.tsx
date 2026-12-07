@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ExplodedBuilding } from '@/components/home/ExplodedBuilding';
 import { CtaBand } from '@/components/CtaBand';
 import { PageHead } from '@/components/PageHead';
 import { getProject } from '@/content/projects';
@@ -18,6 +19,7 @@ const copy = {
     needed: 'متى تحتاجها',
     from: 'ما نحتاجه منك',
     receive: 'ما تستلمه',
+    drawing: 'رسم مبنى مفكك إلى طبقات، والمضيء منه ما تخصه خدمة',
     ask: 'اطلب هذه الخدمة',
     example: 'مثال توضيحي:',
   },
@@ -29,6 +31,7 @@ const copy = {
     needed: 'When you need it',
     from: 'What we need from you',
     receive: 'What you receive',
+    drawing: 'A building taken apart in layers, lit where this service works:',
     ask: 'Request this service',
     example: 'Illustrative example:',
   },
@@ -50,7 +53,7 @@ export default async function ServicesPage({ params }: PageProps<'/[lang]/servic
           <ul className="flex flex-wrap gap-2">
             {services.map((service) => (
               <li key={service.key}>
-                <a href={`#${service.key}`} className="inline-flex min-h-11 items-center border-[1.5px] border-pine bg-surface px-3.5 text-[0.93rem] font-medium hover:bg-pine hover:text-surface">
+                <a href={`#${service.key}`} className="inline-flex min-h-11 items-center border-[1.5px] border-pine bg-surface px-3.5 text-[0.93rem] font-medium text-pine hover:bg-mist">
                   {service.name[lang]}
                 </a>
               </li>
@@ -63,7 +66,10 @@ export default async function ServicesPage({ params }: PageProps<'/[lang]/servic
         {services.map((service) => {
           const example = getProject(service.example)!;
           return (
-            <section key={service.key} id={service.key} aria-labelledby={`${service.key}-title`} className="grid gap-6 border-b-2 border-pine py-10 first:pt-0 last:border-b-0 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+            <section key={service.key} id={service.key} aria-labelledby={`${service.key}-title`} className="grid gap-6 border-b-2 border-pine py-10 first:pt-0 last:border-b-0 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,6fr)] lg:gap-8">
+              <div className="self-start bg-pine p-3">
+                <ExplodedBuilding active={service.key} spread label={`${t.drawing} ${service.name[lang]}`} className="h-56 w-auto max-w-full lg:h-72" />
+              </div>
               <div>
                 <p className="level-mark flex items-center gap-2 font-semibold">
                   <span className="ltr">{service.level}</span>

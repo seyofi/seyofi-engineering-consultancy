@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BuildingSection } from '@/components/BuildingSection';
 import { QuickRequestForm } from '@/components/forms/QuickRequestForm';
+import { ServicesStory } from '@/components/home/ServicesStory';
+import { StyleStage } from '@/components/home/StyleStage';
 import { JsonLd } from '@/components/JsonLd';
 import { ProjectSheet } from '@/components/ProjectSheet';
+import { RoleSymbol } from '@/components/RoleSymbol';
 import { StageList } from '@/components/StageList';
 import { team } from '@/content/company';
 import { featuredProjects } from '@/content/projects';
-import { services } from '@/content/services';
 import { ui } from '@/content/ui';
 import { localePath } from '@/lib/i18n';
 import { readLang } from '@/lib/params';
@@ -17,12 +18,11 @@ const copy = {
   ar: {
     metaTitle: 'منسوب للاستشارات الهندسية: تصميم وإشراف',
     metaDescription: 'موقع توضيحي لمكتب استشارات هندسية غير حقيقي: فحص التربة والتصميم المعماري والإنشائي والكهروميكانيكي والإشراف على التنفيذ.',
-    title: 'نصمّم مبناك، ونبقى معه حتى التسليم',
-    intro: 'فحص التربة والتصميم والإشراف على التنفيذ للفلل والمباني الصغيرة والمتوسطة، من جهة واحدة مسؤولة.',
+    title: 'نصمّم بهوية مدينتك، ونبقى حتى التسليم',
+    intro: 'تصميم وإشراف للفلل والمباني الصغيرة والمتوسطة، وفق موجهات العمارة السعودية وكود البناء السعودي، من جهة واحدة مسؤولة.',
     browse: 'تصفّح المشاريع',
     servicesTitle: 'خدماتنا من الأساس إلى السطح',
-    servicesLead: 'اطلب خدمة واحدة أو المشروع كله. لكل خدمة مخرجات مكتوبة تستلمها.',
-    receive: 'ما تستلمه',
+    servicesLead: 'اطلب خدمة واحدة أو المشروع كله. نصمّم ونراجع وفق كود البناء السعودي، ولكل خدمة مخرجات مكتوبة تستلمها.',
     allServices: 'تفاصيل كل الخدمات',
     projectsTitle: 'مشاريع بلغة المخطط',
     projectsLead: 'كل مشروع تلخصه لوحة معلومات كالتي في زاوية المخطط.',
@@ -41,12 +41,11 @@ const copy = {
   en: {
     metaTitle: 'Mansoob Engineering Consultants: design and supervision',
     metaDescription: 'Concept website for a fictional engineering consultancy: soil testing, architectural, structural and MEP design, and site supervision.',
-    title: 'We design your building and stay until handover',
-    intro: 'Soil testing, design and site supervision for villas and small to mid-size buildings, from one accountable office.',
+    title: 'Your city’s character, followed to handover',
+    intro: 'Design and supervision for villas and mid-size buildings, following the Saudi Architecture guidelines and the Saudi Building Code, from one accountable office.',
     browse: 'Browse projects',
     servicesTitle: 'Services, from footing to roof',
-    servicesLead: 'Take one service or the whole project. Each one ends in documents you keep.',
-    receive: 'What you receive',
+    servicesLead: 'Take one service or the whole project. We design and check to the Saudi Building Code, and each service ends in documents you keep.',
     allServices: 'All services in detail',
     projectsTitle: 'Projects, drawn up',
     projectsLead: 'Each project is summed up like the title block in the corner of a drawing.',
@@ -64,6 +63,8 @@ const copy = {
   },
 };
 
+const heading = 'section-title font-display font-extrabold';
+
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const lang = await readLang(params);
   return pageMetadata({ locale: lang, path: '', title: copy[lang].metaTitle, description: copy[lang].metaDescription });
@@ -77,70 +78,37 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: ui[lang].brandFull, url: absoluteUrl(localePath(lang)), inLanguage: lang }} />
 
-      <div className="grid-paper border-b-2 border-pine">
-        <div className="wrap grid items-center gap-10 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-14">
-          <div>
-            <h1 className="mb-5 text-[clamp(2.2rem,4.4vw,3.7rem)] font-bold">{t.title}</h1>
-            <p className="mb-7 max-w-[34em] text-lg text-moss">{t.intro}</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href={localePath(lang, 'consultation')} className="btn btn-primary">
-                {ui[lang].cta}
-              </Link>
-              <Link href={localePath(lang, 'projects')} className="btn bg-surface">
-                {t.browse}
-              </Link>
-            </div>
-          </div>
-          <BuildingSection lang={lang} />
+      <StyleStage lang={lang}>
+        <h1 className="font-display mb-4 text-[clamp(2.1rem,3.7vw,3.05rem)] leading-[1.32] font-extrabold">{t.title}</h1>
+        <p className="mb-5 max-w-[32em] text-[1.05rem]">{t.intro}</p>
+        <div className="flex flex-wrap gap-3">
+          <Link href={localePath(lang, 'consultation')} className="btn btn-primary">
+            {ui[lang].cta}
+          </Link>
+          <Link href={localePath(lang, 'projects')} className="btn btn-light">
+            {t.browse}
+          </Link>
         </div>
-      </div>
+      </StyleStage>
 
-      <section className="py-14 sm:py-20" aria-labelledby="services-title">
+      <section className="on-dark bg-pine py-14 text-surface sm:py-20" aria-labelledby="services-title">
         <div className="wrap">
-          <h2 id="services-title" className="section-title">
+          <h2 id="services-title" className={heading}>
             {t.servicesTitle}
           </h2>
-          <p className="lead">{t.servicesLead}</p>
-          <ul className="border-t-2 border-pine">
-            {services.map((service) => (
-              <li
-                key={service.key}
-                className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-6 gap-y-2 border-b-[1.5px] border-concrete py-6 lg:grid-cols-[140px_minmax(0,3fr)_minmax(0,4fr)_minmax(0,3fr)]"
-              >
-                {service.key === 'supervision' ? (
-                  <span aria-hidden="true" className="ms-1.5 w-0.5 self-stretch bg-survey" />
-                ) : (
-                  <span className="level-mark flex items-center gap-2 self-start text-[1.05rem] font-semibold">
-                    <span className="ltr">{service.level}</span>
-                  </span>
-                )}
-                <h3 className="text-xl font-bold">
-                  <Link href={localePath(lang, `services#${service.key}`)} className="hover:text-survey">
-                    {service.name[lang]}
-                  </Link>
-                </h3>
-                <p className="col-start-2 text-moss lg:col-start-auto">{service.summary[lang]}</p>
-                <ul aria-label={t.receive} className="col-start-2 text-[0.92rem] lg:col-start-auto">
-                  {service.deliverables[lang].map((item) => (
-                    <li key={item} className="before:me-2 before:inline-block before:h-0.5 before:w-2.5 before:bg-pine before:align-middle before:content-['']">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6">
-            <Link href={localePath(lang, 'services')} className="link">
+          <p className="lead !mb-6 !text-mist">{t.servicesLead}</p>
+          <ServicesStory lang={lang} />
+          <p className="mt-8">
+            <Link href={localePath(lang, 'services')} className="font-semibold underline decoration-survey decoration-2 underline-offset-4">
               {t.allServices}
             </Link>
           </p>
         </div>
       </section>
 
-      <section className="border-y-2 border-pine bg-surface py-14 sm:py-20" aria-labelledby="projects-title">
+      <section className="bg-[#f4ecdc] py-14 sm:py-20" aria-labelledby="projects-title">
         <div className="wrap">
-          <h2 id="projects-title" className="section-title">
+          <h2 id="projects-title" className={heading}>
             {t.projectsTitle}
           </h2>
           <p className="lead">{t.projectsLead}</p>
@@ -159,9 +127,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20" aria-labelledby="process-title">
+      <section className="bg-surface py-14 sm:py-20" aria-labelledby="process-title">
         <div className="wrap">
-          <h2 id="process-title" className="section-title">
+          <h2 id="process-title" className={heading}>
             {t.processTitle}
           </h2>
           <p className="lead">{t.processLead}</p>
@@ -176,16 +144,17 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      <section className="pb-14 sm:pb-20" aria-labelledby="team-title">
+      <section className="py-14 sm:py-20" aria-labelledby="team-title">
         <div className="wrap">
-          <h2 id="team-title" className="section-title">
+          <h2 id="team-title" className={heading}>
             {t.teamTitle}
           </h2>
           <p className="lead">{t.teamLead}</p>
-          <ul className="grid gap-px border-2 border-pine bg-pine sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((member) => (
-              <li key={member.key} className="bg-surface p-5">
-                <h3 className="mb-2 text-[1.05rem] font-bold">{member.role[lang]}</h3>
+              <li key={member.key} className="border-t-4 border-pine bg-surface p-5">
+                <RoleSymbol role={member.key} />
+                <h3 className="font-display mt-4 mb-2 text-[1.1rem] font-semibold">{member.role[lang]}</h3>
                 <p className="text-[0.93rem] text-moss">{member.summary[lang]}</p>
               </li>
             ))}
@@ -201,7 +170,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
       <section className="on-dark bg-pine py-14 text-surface sm:py-20" aria-labelledby="contact-title">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
           <div>
-            <h2 id="contact-title" className="section-title">
+            <h2 id="contact-title" className={heading}>
               {t.contactTitle}
             </h2>
             <p className="lead !text-mist">{t.contactLead}</p>

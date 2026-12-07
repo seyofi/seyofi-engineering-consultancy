@@ -14,7 +14,8 @@ A bilingual (Arabic RTL and English LTR) website concept for a small engineering
 
 ## Features
 
-- An interactive building section: each level is a service, and the red dimension line is site supervision.
+- «Your city’s style»: pick Riyadh, Jeddah, Abha or Al-Ahsa and the villa changes; the consultation request opens with that city chosen. The drawings are illustrative.
+- A building taken apart in layers, one per service, with a red dimension line for site supervision.
 - Home, services, projects with type and city filters, a page per project, process and questions, about, contact, privacy and terms, in both languages.
 - A five-step consultation request with validation, a review screen and working browser Back.
 - Saudi mobile numbers accepted in Arabic or Latin digits and normalised to `+9665XXXXXXXX`.
@@ -48,6 +49,7 @@ Set these before `npm run build` (see `.env.example`). Neither is a secret.
 
 | Variable | Default | Meaning |
 |---|---|---|
+| `NEXT_PUBLIC_BASE_PATH` | empty | Folder the site is served from, such as `/seyofi-engineering-consultancy`. |
 | `SITE_URL` | `https://mansoob.example` | Base address used in canonical links, the sitemap and social images. |
 | `SITE_INDEXABLE` | off | Only the value `true` lets search engines index the site. Keep it off for a concept. |
 
@@ -66,11 +68,9 @@ The `edge-desktop` project and the Chrome channel need those browsers installed.
 
 ## Deployment
 
-Nothing has been deployed. The output of `npm run build` is the `out/` folder, a static site.
+Live demonstration: <https://seyofi.github.io/seyofi-engineering-consultancy/>. Every push to `main` rebuilds it (`.github/workflows/pages.yml`). The output of `npm run build` is the `out/` folder, a static site.
 
 On Cloudflare Pages: build command `npm run build`, output directory `out`. The build writes `out/_headers`, which Cloudflare and Netlify apply as security and caching headers. Hosts that ignore that file lose those headers; the script policy still applies because it is inside each page.
-
-Publishing a public address needs the owner's approval.
 
 ## Before a real firm could use it
 

@@ -71,12 +71,12 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/project
           { name: project.name[lang], path: `projects/${project.slug}` },
         ]}
       >
-        <p className="mt-4 font-semibold text-survey">{ui[lang].illustrative}</p>
+        <p className="mt-4 inline-block bg-surface px-3 py-1 font-semibold text-survey">{ui[lang].illustrative}</p>
       </PageHead>
 
       <div className="wrap grid gap-10 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
         <figure className="self-start border-2 border-pine bg-surface">
-          <PlanDrawing plan={project.plan} label={`${t.plan} ${project.name[lang]}`} className="p-6" />
+          <PlanDrawing project={project} label={`${t.plan} ${project.name[lang]}`} />
           <div className="border-t-2 border-pine">
             <TitleBlock project={project} lang={lang} />
           </div>

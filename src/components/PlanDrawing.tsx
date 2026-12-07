@@ -1,5 +1,5 @@
 /* Simplified floor plans: thick strokes are walls, thin ones are fittings. */
-import type { PlanKey } from '@/content/projects';
+import { cityTile, type PlanKey, type Project } from '@/content/projects';
 
 const plans: Record<PlanKey, { walls: string; fittings: string }> = {
   villa: {
@@ -28,11 +28,13 @@ const plans: Record<PlanKey, { walls: string; fittings: string }> = {
   },
 };
 
-export function PlanDrawing({ plan, label, className = '' }: { plan: PlanKey; label: string; className?: string }) {
+export function PlanDrawing({ project, label }: { project: Project; label: string }) {
   return (
-    <svg viewBox="0 0 240 170" role="img" aria-label={label} className={`h-auto w-full fill-none stroke-pine ${className}`}>
-      <path d={plans[plan].walls} strokeWidth="4" />
-      <path d={plans[plan].fittings} strokeWidth="1.2" />
-    </svg>
+    <div className="plan-tile" style={{ backgroundColor: cityTile[project.city] }}>
+      <svg viewBox="0 0 240 170" role="img" aria-label={label} className="h-auto w-full fill-none stroke-surface p-6">
+        <path d={plans[project.plan].walls} strokeWidth="4" />
+        <path d={plans[project.plan].fittings} strokeWidth="1.2" />
+      </svg>
+    </div>
   );
 }

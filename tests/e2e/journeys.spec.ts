@@ -41,14 +41,40 @@ test('switching language stays on the same page and flips direction', async ({ p
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
 
-test('choosing a level of the building explains that service', async ({ page }) => {
+test('choosing a city redresses the villa and carries into the request', async ({ page }) => {
   await open(page, '/ar/');
-  const note = page.locator('#level-note');
-  await expect(note).toContainText('حساب الأحمال');
-  await page.getByRole('button', { name: /التربة والأساسات/ }).click();
-  await expect(note).toContainText('جسّات التربة');
-  await expect(page.locator('[data-band="soil"]')).toHaveCSS('opacity', '0.15');
-  await note.getByRole('link', { name: 'تفاصيل الخدمة' }).click();
+  const villa = page.locator('svg.villa');
+  await expect(villa).toHaveAttribute('data-style', 'najd');
+  await page.locator('label:has(input[value="hejaz"])').click();
+  await expect(page.getByRole('radio', { name: 'جدة' })).toBeChecked();
+  await expect(villa).toHaveAttribute('data-style', 'hejaz');
+  await expect(page.getByRole('heading', { name: 'العمارة الحجازية الساحلية' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'اطلب تصميمًا بهذا الطراز' }).click();
+  await expect(page).toHaveURL(/\/ar\/consultation\/\?city=jeddah$/);
+  await page.getByRole('radio', { name: 'فيلا سكنية' }).check();
+  await page.getByRole('radio', { name: 'لدي أرض فقط' }).check();
+  await page.getByRole('button', { name: 'التالي' }).click();
+  await expect(page.getByLabel('المدينة')).toHaveValue('jeddah');
+});
+
+test('each service lights its own part of the building', async ({ page }) => {
+  await open(page, '/ar/');
+  const soil = page.locator('[data-layer="soil"]');
+  const point = async (key: string) => {
+    const item = page.locator(`[data-service="${key}"]`);
+    await item.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await item.locator('h3').hover();
+  };
+
+  await point('structure');
+  await expect(soil).toHaveAttribute('data-lit', 'false');
+  await expect(page.locator('[data-layer="structure"]')).toHaveAttribute('data-lit', 'true');
+  // Supervision covers the whole building.
+  await point('supervision');
+  await expect(soil).toHaveAttribute('data-lit', 'true');
+
+  await page.locator('[data-service="soil"]').getByRole('link', { name: /تفاصيل الخدمة/ }).click();
   await expect(page).toHaveURL(/\/ar\/services\/#soil$/);
   await expect(page.getByRole('heading', { name: 'التربة والأساسات' })).toBeInViewport();
 });
@@ -193,8 +219,10 @@ test('the keyboard can always see where it is', async ({ page, browserName }) =>
       const bad = await page.evaluate(() => {
         const element = document.activeElement as HTMLElement | null;
         if (!element || element === document.body) return null;
-        // Project cards draw the ring around the whole card instead of the title.
-        const ringed = [element, element.closest('article')].find((node) => node && getComputedStyle(node).outlineStyle !== 'none');
+        // Project cards draw the ring around the whole card instead of the title,
+        // and a hidden radio draws it around its label.
+        const own = element.classList.contains('sr-only') ? element.closest('label') : element;
+        const ringed = [own, element.closest('article')].find((node) => node && getComputedStyle(node).outlineStyle !== 'none');
         if (!ringed) return `no ring: ${element.outerHTML.slice(0, 90)}`;
 
         // WCAG 1.4.11: the ring needs 3:1 against what is behind it.

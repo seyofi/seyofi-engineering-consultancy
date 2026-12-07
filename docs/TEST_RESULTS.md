@@ -8,11 +8,11 @@ Recorded on 2026-12-07 on Windows 11 with Node.js 24.22.3, against the productio
 |---|---|---|---|---|---|
 | ESLint | No findings | No findings | Pass | Medium | Closed |
 | TypeScript, strict | No errors | No errors | Pass | High | Closed |
-| Unit tests (validation, content) | All pass | 30 of 30 | Pass | High | Closed |
-| Browser tests | All pass | 221 passed, 24 skipped by design, 0 failed | Pass | High | Closed |
+| Unit tests (validation, content) | All pass | 31 of 31 | Pass | High | Closed |
+| Browser tests | All pass | 226 passed, 24 skipped by design, 0 failed | Pass | High | Closed |
 | Dependency audit | No known vulnerabilities | `npm audit`: 0 | Pass | High | Closed |
-| Firefox | All pass | Not run locally (the Playwright Firefox build does not start on this machine). In CI on Linux: 44 passed, 5 skipped | Pass in CI | Medium | Closed |
-| Continuous integration | All steps pass | GitHub Actions run 47823540732 on `main`: lint, types, unit, build, 245 browser tests (221 passed, 24 skipped), audit | Pass | High | Closed |
+| Firefox | All pass | Not run on the new design: the Playwright Firefox build does not start on this machine, and CI has not run it yet | Not tested | Medium | Open |
+| Continuous integration | All steps pass | Last run (47823540732) was on the first design. Not yet run on the new one | Not run | Medium | Open |
 | Screen reader | Usable | Not tested | Not tested | Medium | Open |
 | Real phones and tablets | Usable | Not tested (emulated sizes only) | Not tested | Medium | Open |
 
@@ -36,7 +36,7 @@ Skipped on purpose: search and security checks run once, on desktop Chrome; two 
 |---|---|
 | All 32 pages | Language and direction, one `h1`, heading order, no sideways scroll, axe rules for WCAG 2.x A and AA including 2.2 |
 | Narrow screens | No sideways scroll at 320px |
-| Journeys | Menu, language switch, building section, project filters, three forms, the full consultation request, browser Back, keyboard focus and its contrast, skip link |
+| Journeys | Menu, language switch, city style picker, services drawing, project filters, three forms, the full consultation request, browser Back, keyboard focus and its contrast, skip link |
 | Errors | The 404 page, the root redirect |
 | Search | Titles, descriptions, canonical, `hreflang`, no-index by default, structured data, sitemap |
 | Security and privacy | Content security policy, an injected script is blocked, no cookies or storage |
@@ -50,17 +50,17 @@ Local server, build with `SITE_INDEXABLE=true`. Scores are performance, accessib
 
 | Page | Device | Scores | LCP (ms) | CLS | TBT (ms) | Transfer (KB) |
 |---|---|---|---|---|---|---|
-| `/ar/` | Mobile | 100 / 100 / 100 / 100 | 908 | 0.058 | 35 | 464 |
-| `/en/` | Mobile | 100 / 100 / 100 / 100 | 905 | 0.001 | 22 | 332 |
-| `/ar/services/` | Mobile | 100 / 100 / 100 / 100 | 904 | 0.058 | 41 | 450 |
-| `/ar/projects/` | Mobile | 100 / 100 / 100 / 100 | 905 | 0.036 | 23 | 446 |
-| `/ar/projects/courtyard-villa/` | Mobile | 100 / 100 / 100 / 100 | 904 | 0 | 50 | 380 |
-| `/ar/consultation/` | Mobile | 100 / 100 / 100 / 100 | 904 | 0.036 | 46 | 377 |
-| `/ar/` | Desktop | 100 / 100 / 100 / 100 | 245 | 0.003 | 0 | 493 |
-| `/en/` | Desktop | 100 / 100 / 100 / 100 | 244 | 0.001 | 0 | 360 |
-| `/ar/services/` | Desktop | 100 / 100 / 100 / 100 | 243 | 0.005 | 0 | 504 |
-| `/ar/projects/` | Desktop | 100 / 100 / 100 / 100 | 244 | 0.001 | 0 | 506 |
-| `/ar/projects/courtyard-villa/` | Desktop | 100 / 100 / 100 / 100 | 244 | 0.002 | 0 | 500 |
-| `/ar/consultation/` | Desktop | 100 / 100 / 100 / 100 | 245 | 0.001 | 0 | 487 |
+| `/ar/` | Mobile | 100 / 100 / 100 / 100 | 1057 | 0.036 | 39 | 530 |
+| `/en/` | Mobile | 100 / 100 / 100 / 100 | 1055 | 0.034 | 28 | 372 |
+| `/ar/services/` | Mobile | 100 / 100 / 100 / 100 | 1055 | 0.036 | 44 | 490 |
+| `/ar/projects/` | Mobile | 100 / 100 / 100 / 100 | 905 | 0.036 | 23 | 418 |
+| `/ar/projects/courtyard-villa/` | Mobile | 100 / 100 / 100 / 100 | 904 | 0.036 | 23 | 352 |
+| `/ar/consultation/` | Mobile | 100 / 100 / 100 / 100 | 904 | 0.036 | 43 | 412 |
+| `/ar/` | Desktop | 100 / 100 / 100 / 100 | 284 | 0.013 | 0 | 565 |
+| `/en/` | Desktop | 100 / 100 / 100 / 100 | 283 | 0.001 | 0 | 405 |
+| `/ar/services/` | Desktop | 100 / 100 / 100 / 100 | 283 | 0.004 | 0 | 549 |
+| `/ar/projects/` | Desktop | 100 / 100 / 100 / 100 | 243 | 0.001 | 0 | 484 |
+| `/ar/projects/courtyard-villa/` | Desktop | 100 / 100 / 100 / 100 | 243 | 0.002 | 0 | 465 |
+| `/ar/consultation/` | Desktop | 100 / 100 / 100 / 100 | 243 | 0 | 0 | 527 |
 
 These are lab numbers from one machine. They do not describe load times for visitors in Saudi Arabia, which can only be measured after deployment.
