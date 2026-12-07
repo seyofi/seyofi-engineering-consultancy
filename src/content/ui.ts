@@ -1,0 +1,63 @@
+import type { Locale } from '@/lib/i18n';
+
+const ar = {
+  brand: 'منسوب',
+  brandFull: 'منسوب للاستشارات الهندسية',
+  concept: 'موقع توضيحي: «منسوب» منشأة غير حقيقية ولا يقدم خدمات هندسية.',
+  skip: 'انتقل إلى المحتوى',
+  menu: 'القائمة',
+  mainNav: 'التنقل الرئيسي',
+  footerNav: 'روابط أسفل الصفحة',
+  breadcrumb: 'مسار الصفحة',
+  home: 'الرئيسية',
+  services: 'الخدمات',
+  projects: 'المشاريع',
+  process: 'مراحل العمل',
+  about: 'من نحن',
+  contact: 'تواصل',
+  privacy: 'الخصوصية',
+  terms: 'الشروط',
+  cta: 'اطلب استشارة',
+  otherLanguage: 'English',
+  illustrative: 'مشروع توضيحي لا يمثل عميلًا حقيقيًا',
+  footerNote: '«منسوب» منشأة غير حقيقية. هذا تصميم توضيحي يعرض أسلوب العمل، ولا يُقدّم خدمات هندسية.',
+  copyright: ['© 2026 Seyofi Intelligent Core.', 'All Rights Reserved.'],
+  sqm: 'م²',
+  type: 'النوع',
+  area: 'مسطح البناء',
+  city: 'المدينة',
+  scope: 'نطاق العمل',
+};
+
+const en: typeof ar = {
+  brand: 'Mansoob',
+  brandFull: 'Mansoob Engineering Consultants',
+  concept: 'Concept website: Mansoob is not a real company and offers no engineering services.',
+  skip: 'Skip to content',
+  menu: 'Menu',
+  mainNav: 'Main',
+  footerNav: 'Footer',
+  breadcrumb: 'Breadcrumb',
+  home: 'Home',
+  services: 'Services',
+  projects: 'Projects',
+  process: 'Process',
+  about: 'About',
+  contact: 'Contact',
+  privacy: 'Privacy',
+  terms: 'Terms',
+  cta: 'Request a consultation',
+  otherLanguage: 'العربية',
+  illustrative: 'Illustrative project, not a real client',
+  footerNote: '“Mansoob” is not a real company. This concept design shows a way of working and offers no engineering services.',
+  copyright: ['© 2026 Seyofi Intelligent Core.', 'All Rights Reserved.'],
+  sqm: 'm²',
+  type: 'Type',
+  area: 'Built area',
+  city: 'City',
+  scope: 'Scope',
+};
+
+export const ui: Record<Locale, typeof ar> = { ar, en };
+
+export const navItems = ['services', 'projects', 'process', 'about', 'contact'] as const;
